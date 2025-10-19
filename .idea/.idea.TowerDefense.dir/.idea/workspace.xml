@@ -46,6 +46,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Uproject.TowerDefense.executor": "Run",
     "git-widget-placeholder": "halimBranch",
@@ -145,7 +146,7 @@
       <workItem from="1759713403823" duration="1694000" />
       <workItem from="1759776550316" duration="1462000" />
       <workItem from="1760832693612" duration="894000" />
-      <workItem from="1760833640944" duration="456000" />
+      <workItem from="1760833640944" duration="957000" />
     </task>
     <servers />
   </component>
