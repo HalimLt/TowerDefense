@@ -24,4 +24,16 @@ void ATourelle::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 
 }
+void ATourelle::Initialize(UDA_Tourelle* TourelleDataAsset)
+{
+	if (!TourelleDataAsset)
+	{
+		UE_LOG(LogTemp, Error, TEXT("ATourelle: TourelleDataAsset is null"));
+	}
+	if (TourelleDataAsset->WeaponStaticMesh)
+	{
+		GetStat()->SetStaticMesh(TourelleDataAsset->WeaponStaticMesh);
+	}
+}
+
 

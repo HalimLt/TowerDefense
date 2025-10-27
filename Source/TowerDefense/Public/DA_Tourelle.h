@@ -16,6 +16,8 @@ class TOWERDEFENSE_API UDA_Tourelle : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
 
+public:
+	
 	UPROPERTY(EditAnywhere)
 	FString Name;
 

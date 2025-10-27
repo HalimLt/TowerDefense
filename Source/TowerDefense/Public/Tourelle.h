@@ -4,8 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Tourelle.generated.h"
 #include "DA_Tourelle.h"
+#include "Tourelle.generated.h"
 
 UCLASS()
 class TOWERDEFENSE_API ATourelle : public AActor
@@ -17,6 +17,10 @@ public:
 	ATourelle();
 	UPROPERTY(EditAnywhere)
 	UDA_Tourelle* EnemyDataAsset;
+
+	UPROPERTY(EditAnywhere)
+	UStaticMesh* WeaponStaticMesh;
+	
 	void Initialize(UDA_Tourelle* EnemyDataAsset);
 	
 	
