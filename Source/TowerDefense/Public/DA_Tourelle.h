@@ -41,7 +41,5 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	float ShootingTime;
-
-	
 	
 };

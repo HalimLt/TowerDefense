@@ -15,13 +15,17 @@ class TOWERDEFENSE_API ATourelle : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ATourelle();
-	UPROPERTY(EditAnywhere)
-	UDA_Tourelle* EnemyDataAsset;
 
 	UPROPERTY(EditAnywhere)
-	UStaticMesh* WeaponStaticMesh;
+	UStaticMeshComponent* StaticMesh;
+
+	UPROPERTY(EditAnywhere)
+	UDA_Tourelle* CurrentDataAsset;
+
+	UPROPERTY(EditAnywhere)
+	UDA_Tourelle* NextTourelleDataAsset;
 	
-	void Initialize(UDA_Tourelle* EnemyDataAsset);
+	void Initialize(UDA_Tourelle* InDataAsset);
 	
 	
 protected:
