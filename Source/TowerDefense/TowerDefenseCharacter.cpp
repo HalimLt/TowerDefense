@@ -10,6 +10,9 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Materials/Material.h"
 #include "Engine/World.h"
+#include "Components/SkeletalMeshComponent.h" 
+#include "DynamicMeshBuilder.h"
+#include "DA_Ennemy.h"
 
 ATowerDefenseCharacter::ATowerDefenseCharacter()
 {
@@ -60,3 +63,38 @@ void ATowerDefenseCharacter::Tick(float DeltaSeconds)
 
 	// stub
 }
+
+
+
+void ATowerDefenseCharacter::Initialize(UDA_Ennemy* EnemyDataAsset)
+{
+	if (!EnemyDataAsset)
+	{
+		UE_LOG(LogTemp, Error, TEXT("ATowerDefenseCharacter: EnemyDataAsset is null"));
+		return;
+	}
+
+	if (USkeletalMeshComponent* MeshComp = GetMesh())
+	{
+		if (EnemyDataAsset->EnemyMesh)
+			MeshComp->SetSkeletalMesh(EnemyDataAsset->EnemyMesh);
+		if (EnemyDataAsset->EnemyMaterial)
+			MeshComp->SetMaterial(0, EnemyDataAsset->EnemyMaterial);
+
+		// ✅ Joue ton animation d’idle / déplacement
+		if (EnemyDataAsset->MovementAnimation)
+		{
+			MeshComp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+			MeshComp->PlayAnimation(EnemyDataAsset->MovementAnimation, true);
+		}
+	}
+
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->MaxWalkSpeed = FMath::Max(0.f, EnemyDataAsset->MovementSpeed);
+	}
+}
+
+
+
+

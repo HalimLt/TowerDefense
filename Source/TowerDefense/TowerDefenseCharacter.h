@@ -9,7 +9,7 @@
 /**
  *  A controllable top-down perspective character
  */
-UCLASS(abstract)
+UCLASS()
 class ATowerDefenseCharacter : public ACharacter
 {
 	GENERATED_BODY()
@@ -25,16 +25,14 @@ private:
 	class USpringArmComponent* CameraBoom;
 
 public:
-
-	/** Constructor */
 	ATowerDefenseCharacter();
 
-	/** Initialization */
 	virtual void BeginPlay() override;
-
-	/** Update */
 	virtual void Tick(float DeltaSeconds) override;
 
+	UFUNCTION(BlueprintCallable, Category="Enemy")
+	void Initialize(UDA_Ennemy* EnemyDataAsset);
+	
 	/** Returns the camera component **/
 	FORCEINLINE class UCameraComponent* GetTopDownCameraComponent() const { return TopDownCameraComponent; }
 
