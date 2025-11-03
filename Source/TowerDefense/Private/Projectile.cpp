@@ -47,13 +47,11 @@ void AProjectile::Tick(float DeltaTime)
         
 		if (Alpha <= 1.0f)
 		{
-			// Interpolation parabolique
 			FVector CurrentLocation = FMath::Lerp(StartLocation, TargetLocation, Alpha);
-			CurrentLocation.Z += ArcHeight * FMath::Sin(Alpha * PI); // Courbe sinus pour l'arc
+			CurrentLocation.Z += ArcHeight * FMath::Sin(Alpha * PI); 
             
 			SetActorLocation(CurrentLocation);
             
-			// Orientation vers la direction du mouvement
 			FVector NewDirection = (CurrentLocation - GetActorLocation()).GetSafeNormal();
 			if (!NewDirection.IsNearlyZero())
 			{
@@ -63,13 +61,12 @@ void AProjectile::Tick(float DeltaTime)
 		}
 		else
 		{
-			// Arrivée à destination
+			//Enlevé vie au target
 			Destroy();
 		}
 	}
 	else
 	{
-		// ANCIEN: Mouvement linéaire (pour les autres tours)
 		FVector NewLocation = GetActorLocation() + MoveDirection * MoveSpeed * DeltaTime;
 		SetActorLocation(NewLocation);
 	}
@@ -113,6 +110,7 @@ void AProjectile::OnOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Ot
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Enemy overlapped! Damage: %f"), Damage);
 		// UGameplayStatics::ApplyDamage(OtherActor, Damage, nullptr, this, UDamageType::StaticClass());
+		// Enlevé vie au target
 		Destroy();
 	}
 }

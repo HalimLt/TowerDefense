@@ -7,7 +7,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="" />
+    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/BP_IA.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BP_IA.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/bossEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/bossEnnemy.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/mediumEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/mediumEnnemy.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/simpleEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/simpleEnnemy.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,7 +40,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="cidr-memory-view://1" root0="FORCE_HIGHLIGHTING" />
+    <setting file="cidr-memory-view://0" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/DA_Tourelle.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -52,8 +60,8 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "Uproject.TowerDefense.executor": "Run",
-    "git-widget-placeholder": "halimBranch",
+    "Uproject.TowerDefense.executor": "Debug",
+    "git-widget-placeholder": "halimBranchFusion",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -161,6 +169,7 @@
       <workItem from="1761813822866" duration="15282000" />
       <workItem from="1761950777751" duration="9716000" />
       <workItem from="1762101450204" duration="9060000" />
+      <workItem from="1762139026172" duration="2657000" />
     </task>
     <servers />
   </component>
