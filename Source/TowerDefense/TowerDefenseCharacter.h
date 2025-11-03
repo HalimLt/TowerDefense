@@ -1,45 +1,49 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
-
 #pragma once
-
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "TowerDefenseCharacter.generated.h"
 
-/**
- *  A controllable top-down perspective character
- */
-UCLASS(abstract)
-class ATowerDefenseCharacter : public ACharacter
+class UDA_Ennemy;
+
+// 🔔 Déclare un delegate dynamique (visible/Bindable en BP)
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealthChanged, float, Current, float, Max);
+
+UCLASS()
+class TOWERDEFENSE_API ATowerDefenseCharacter : public ACharacter
 {
 	GENERATED_BODY()
 
-private:
-
-	/** Top down camera */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
-	class UCameraComponent* TopDownCameraComponent;
-
-	/** Camera boom positioning the camera above the character */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
-	class USpringArmComponent* CameraBoom;
-
 public:
-
-	/** Constructor */
 	ATowerDefenseCharacter();
 
-	/** Initialization */
-	virtual void BeginPlay() override;
+	UFUNCTION(BlueprintCallable, Category="Enemy")
+	void Initialize(class UDA_Ennemy* EnemyDataAsset);
 
-	/** Update */
+	// --- Santé (exposées à l’UI / BP) ---
+	UPROPERTY(BlueprintReadOnly, Category="Enemy|Health")
+	float MaxHealth = 100.f;
+
+	UPROPERTY(BlueprintReadOnly, Category="Enemy|Health")
+	float CurrentHealth = 100.f;
+
+	// 🔔 Delegate broadcasté à chaque changement
+	UPROPERTY(BlueprintAssignable, Category="Health")
+	FOnHealthChanged OnHealthChanged;
+
+	// API santé
+	UFUNCTION(BlueprintCallable, Category="Enemy|Health")
+	void SetHealth(float NewValue);
+
+	UFUNCTION(BlueprintCallable, Category="Enemy|Health")
+	void ApplyDamage(float Amount);
+
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
-	/** Returns the camera component **/
-	FORCEINLINE class UCameraComponent* GetTopDownCameraComponent() const { return TopDownCameraComponent; }
-
-	/** Returns the Camera Boom component **/
-	FORCEINLINE class USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
-
+private:
+	UPROPERTY() UDA_Ennemy* CachedDA = nullptr;
 };
+
+	
+
 
