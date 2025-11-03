@@ -9,7 +9,16 @@
   <component name="ChangeListManager">
     <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_CanonLow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_CanonLow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_CanonMedium.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_MitrailletteLow.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_MitrailletteMedium.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Level_1/Blueprints/BP_Tourelle.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Blueprints/BP_Tourelle.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Canon.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Textures/Armes/Canon.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Catapulte.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Textures/Armes/Catapulte.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Mitraillette.uasset" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/TopDown/Blueprints/BP_TopDownCharacter.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/TopDown/Blueprints/BP_TopDownCharacter.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" afterDir="false" />
@@ -40,9 +49,10 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="cidr-memory-view://1" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/DA_Tourelle.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Public/MyPrimaryDataAsset.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -58,7 +68,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "Uproject.TowerDefense.executor": "Debug",
+    "Uproject.TowerDefense.executor": "Run",
     "git-widget-placeholder": "halimBranch",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
@@ -76,8 +86,8 @@
         <option name="CONFIGURATION" value="DebugGame Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\hluquet\Documents\PRO\TowerDefense\TowerDefense.uproject&quot;" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2\TowerDefense\TowerDefense.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
         <option name="WORKING_DIRECTORY" value="C:\Program Files\Epic Games\UE_5.6" />
         <option name="PASS_PARENT_ENVS" value="1" />
@@ -102,8 +112,8 @@
         <option name="CONFIGURATION" value="Development Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\hluquet\Documents\PRO\TowerDefense\TowerDefense.uproject&quot;" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor.exe" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2\TowerDefense\TowerDefense.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
         <option name="WORKING_DIRECTORY" value="C:\Program Files\Epic Games\UE_5.6" />
         <option name="PASS_PARENT_ENVS" value="1" />
@@ -164,6 +174,9 @@
       <workItem from="1761586454951" duration="2922000" />
       <workItem from="1761597461312" duration="4714000" />
       <workItem from="1761606915023" duration="6725000" />
+      <workItem from="1761813822866" duration="15282000" />
+      <workItem from="1761950777751" duration="9716000" />
+      <workItem from="1762101450204" duration="8688000" />
     </task>
     <servers />
   </component>

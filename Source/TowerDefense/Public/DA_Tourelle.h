@@ -40,6 +40,9 @@ public:
 	float Damage;
 
 	UPROPERTY(EditAnywhere)
-	float ShootingTime;
+	float FireRate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	TSubclassOf<class AProjectile> ProjectileClass;
 	
 };

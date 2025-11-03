@@ -24,8 +24,40 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	UDA_Tourelle* NextTourelleDataAsset;
+
+	UPROPERTY()
+	TArray<AActor*> EnemiesInRange;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	AActor* CurrentTarget;
+	
+	UPROPERTY(VisibleAnywhere)
+	class USphereComponent* DetectionSphere;
 	
 	void Initialize(UDA_Tourelle* InDataAsset);
+
+	UFUNCTION()
+	void OnDetectionBeginOverlap(
+		UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult
+	);
+
+	UFUNCTION()
+	void OnDetectionEndOverlap(
+		UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex
+	);
+	void TryAcquireNewTarget();
+	
+	void Fire();
+	void RotateToTarget(float DeltaTime);
+	void TryFire();
 	
 	
 protected:
@@ -35,5 +67,8 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
+	
+private:
+	FTimerHandle FireCooldownTimer;
+	bool bCanFire = true;
 };
