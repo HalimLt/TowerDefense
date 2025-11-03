@@ -10,30 +10,26 @@
  * 
  */
 // DA_Ennemy.h
-
 UCLASS()
 class TOWERDEFENSE_API UDA_Ennemy : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
-
 public:
-	UPROPERTY(EditAnywhere)
-	float MaxHealth;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Enemy")
+	float MaxHealth = 10.f;
 
-	UPROPERTY(EditAnywhere)
-	float MovementSpeed;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Enemy")
+	float MovementSpeed = 150.f;
 
-	UPROPERTY(EditAnywhere)
-	USkeletalMesh* EnemyMesh;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Enemy")
+	USkeletalMesh* EnemyMesh = nullptr;
 
-	UPROPERTY(EditAnywhere)
-	UMaterialInterface* EnemyMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Enemy")
+	UMaterialInterface* EnemyMaterial = nullptr;
 
-	// ✅ Ton animation principale (idle ou marche)
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Animation")
-	UAnimSequence* MovementAnimation;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Enemy")
+	UAnimSequence* MovementAnimation = nullptr;
 
-	UPROPERTY(EditAnywhere)
-	UCurveFloat* SpawnRateCurve;
+	UPROPERTY(EditAnywhere, Category="Reward")
+	int32 GoldReward = 5;
 };
-

@@ -1,4 +1,5 @@
 #include "Projectile.h"
+#include "../TowerDefenseCharacter.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -113,6 +114,27 @@ void AProjectile::OnOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Ot
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Enemy overlapped! Damage: %f"), Damage);
 		// UGameplayStatics::ApplyDamage(OtherActor, Damage, nullptr, this, UDamageType::StaticClass());
+		Destroy();
+	}
+}
+
+void AProjectile::OnProjectileOverlap(UPrimitiveComponent* /*OverlappedComp*/,
+									  AActor* OtherActor,
+									  UPrimitiveComponent* /*OtherComp*/,
+									  int32 /*OtherBodyIndex*/,
+									  bool /*bFromSweep*/,
+									  const FHitResult& /*SweepResult*/)
+{
+	if (OtherActor && OtherActor != this)
+	{
+		UGameplayStatics::ApplyDamage(
+			OtherActor,             // cible
+			Damage,                 // float membre de ton projectile
+			GetInstigatorController(),
+			this,                   // DamageCauser
+			nullptr                 // DamageType
+		);
+
 		Destroy();
 	}
 }

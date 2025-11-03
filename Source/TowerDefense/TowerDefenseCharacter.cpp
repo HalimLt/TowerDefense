@@ -1,6 +1,7 @@
 // TowerDefenseCharacter.cpp
 #include "TowerDefenseCharacter.h"
 #include "DA_Ennemy.h"
+#include "TDGameState.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -27,6 +28,7 @@ void ATowerDefenseCharacter::Tick(float DeltaSeconds)
 void ATowerDefenseCharacter::Initialize(UDA_Ennemy* EnemyDataAsset)
 {
     CachedDA = EnemyDataAsset;
+    GoldOnDeath = CachedDA ? FMath::Max(0, CachedDA->GoldReward) : 0;
 
     if (!EnemyDataAsset)
     {
@@ -66,24 +68,37 @@ void ATowerDefenseCharacter::Initialize(UDA_Ennemy* EnemyDataAsset)
 
 void ATowerDefenseCharacter::SetHealth(float NewValue)
 {
-    const float Clamped = FMath::Clamp(NewValue, 0.f, MaxHealth);
-    if (!FMath::IsNearlyEqual(Clamped, CurrentHealth))
+    CurrentHealth = FMath::Clamp(NewValue, 0.f, MaxHealth);
+    if (CurrentHealth <= 0.f)
     {
-        CurrentHealth = Clamped;
-
-        // 🔔 met à jour la barre de vie (widget bindé)
-        OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
-
-        if (CurrentHealth <= 0.f)
+        // ajouter l’or UNIQUEMENT quand il meurt par dégâts (pas par goal)
+        if (HasAuthority()) // safe même en solo
         {
-            // TODO: anim mort / ragdoll
-            Destroy();
+            if (ATDGameState* GS = GetWorld()->GetGameState<ATDGameState>())
+            {
+                GS->AddGold(GoldOnDeath);
+            }
         }
+        Destroy();
     }
 }
 
-void ATowerDefenseCharacter::ApplyDamage(float Amount)
+float ATowerDefenseCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent,
+                                         AController* EventInstigator, AActor* DamageCauser)
 {
-    if (Amount <= 0.f) return;
-    SetHealth(CurrentHealth - Amount);
+    if (DamageAmount > 0.f)
+    {
+        SetHealth(CurrentHealth - DamageAmount);
+    }
+    return DamageAmount;
+}
+
+void ATowerDefenseCharacter::ReachGoal()
+{
+    // But atteint → retirer 1 vie, pas de gold
+    if (ATDGameState* GS = GetWorld()->GetGameState<ATDGameState>())
+    {
+        GS->AddLives(-1);
+    }
+    Destroy();
 }

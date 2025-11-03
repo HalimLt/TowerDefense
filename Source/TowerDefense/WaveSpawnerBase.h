@@ -3,109 +3,122 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Wave.h"
 #include "WaveSpawnerBase.generated.h"
 
-class ATowerDefenseCharacter;
+class UDataTable;
+class UCurveFloat;
+class UNavigationSystemV1;
 class UDA_Ennemy;
+class ATowerDefenseCharacter;
+class ATDGameState;
+
+// Définis dans ton Wave.h (ne pas re-déclarer ici)
+struct FWave;
+struct FWaveEntry;
 
 UCLASS(Blueprintable)
-class AWaveSpawnerBase : public AActor
+class TOWERDEFENSE_API AWaveSpawnerBase : public AActor
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
 public:
-    AWaveSpawnerBase();
+	AWaveSpawnerBase();
 
-    // --- Réglages exposés ---
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves")
-    UDataTable* WaveTable = nullptr;
+	// --- Réglages ---
+	UPROPERTY(EditAnywhere, Category="Waves")
+	UDataTable* WaveTable = nullptr;
 
-    // BP d'ennemi (hérite d'ATowerDefenseCharacter et possède Initialize)
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves")
-    TSubclassOf<ATowerDefenseCharacter> EnemyClass;
+	/** Remplir automatiquement WaveRowNames depuis la DataTable */
+	UPROPERTY(EditAnywhere, Category="Waves")
+	bool bAutoFillRowNames = true;
 
-    // Auto-fill des noms de rows depuis la DataTable
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves")
-    bool bAutoFillRowNames = true;
+	/** Classe de l’ennemi à instancier */
+	UPROPERTY(EditAnywhere, Category="Waves")
+	TSubclassOf<ATowerDefenseCharacter> EnemyClass;
 
-    // Ordre des vagues (utilisé si bAutoFillRowNames=false)
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves", meta=(EditCondition="!bAutoFillRowNames"))
-    TArray<FName> WaveRowNames;
+	/** Points de spawn optionnels (sinon autour du spawner + NavMesh) */
+	UPROPERTY(EditAnywhere, Category="Waves")
+	TArray<AActor*> SpawnPoints;
 
-    // Points de spawn (optionnels)
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves", meta=(AllowedClasses="TargetPoint"))
-    TArray<AActor*> SpawnPoints;
+	/** Si aucun SpawnPoint : rayon autour du spawner avant projection NavMesh */
+	UPROPERTY(EditAnywhere, Category="Waves")
+	float FallbackSpawnRadius = 0.f;
 
+	/** Attendre que la vague soit nettoyée (tous les ennemis morts) avant d’enchaîner */
+	UPROPERTY(EditAnywhere, Category="Flow")
+	bool bWaitUntilCleared = true;
 
-    // Si pas de points : rayon aléatoire autour du spawner
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves", meta=(ClampMin="0.0"))
-    float FallbackSpawnRadius = 0.f;
+	/** Délai entre 2 vagues (quand on n’attend pas le clear) ou après clear si bWaitUntilCleared */
+	UPROPERTY(EditAnywhere, Category="Flow", meta=(ClampMin=0))
+	float InterWaveDelay = 2.f;
 
-    // Délai entre vagues quand on n'attend pas le clear
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves", meta=(ClampMin="0.0"))
-    float InterWaveDelay = 3.f;
+	/** Liste des lignes à jouer, si tu veux forcer un ordre (sinon auto) */
+	UPROPERTY(EditAnywhere, Category="Waves", meta=(EditCondition="!bAutoFillRowNames"))
+	TArray<FName> WaveRowNames;
 
-    // Attendre la mort de tous les ennemis avant la prochaine vague
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Waves")
-    bool bWaitUntilCleared = true;
+	// --- API ---
+	UFUNCTION(BlueprintCallable, Category="Waves")
+	bool StartAllWavesFromIndex(int32 StartIndex = 0);
 
-    // --- API BP ---
-    UFUNCTION(BlueprintCallable, Category="Waves")
-    bool StartAllWavesFromIndex(int32 StartIndex = 0);
+	UFUNCTION(BlueprintCallable, Category="Waves")
+	bool StartWaveByName(FName RowName);
 
-    UFUNCTION(BlueprintCallable, Category="Waves")
-    bool StartWaveByName(FName RowName);
+	UFUNCTION(BlueprintCallable, Category="Waves")
+	void Stop();
 
-    UFUNCTION(BlueprintCallable, Category="Waves")
-    void Stop();
-
-    UFUNCTION(BlueprintCallable, Category="Waves")
-    void RebuildWaveRowNamesFromTable(bool bSortByNumericSuffix = true);
-
-    // --- Events BP ---
-    UFUNCTION(BlueprintImplementableEvent, Category="Waves")
-    void OnWaveStarted(FName RowName, int32 WaveIndex);
-
-    UFUNCTION(BlueprintImplementableEvent, Category="Waves")
-    void OnWaveFinished(FName RowName, int32 WaveIndex);
-
-    UFUNCTION(BlueprintImplementableEvent, Category="Waves")
-    void OnAllWavesFinished();
+	// Pour (re)construire la liste des lignes depuis la table
+	UFUNCTION(CallInEditor, Category="Waves")
+	void RebuildWaveRowNamesFromTable(bool bSortByNumericSuffix);
 
 protected:
-    virtual void BeginPlay() override;
+	virtual void BeginPlay() override;
 
 #if WITH_EDITOR
-    virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
 #endif
 
-private:
-    // État courant
-    const FWave* ActiveWave = nullptr;
-    FName ActiveWaveName;
-    int32 CurrentWaveIndex = INDEX_NONE;
+	// --- Hooks Blueprint (optionnels) ---
+	UFUNCTION(BlueprintImplementableEvent, Category="Waves")
+	void OnWaveStarted(FName RowName, int32 WaveIndex);
 
-    // File d’ennemis à spawn (déroulée depuis FWave::Entries)
-    TArray<UDA_Ennemy*> PendingEnemies;
-    int32 PendingIndex = 0;
+	UFUNCTION(BlueprintImplementableEvent, Category="Waves")
+	void OnWaveFinished(FName RowName, int32 WaveIndex);
 
-    int32 SpawnedCount = 0;
-    int32 AliveCount   = 0;
+	UFUNCTION(BlueprintImplementableEvent, Category="Waves")
+	void OnAllWavesFinished();
 
-    double WaveStartTime = 0.0;
+	// --- Interne ---
+	void AdvanceToNextWave();
+	void ScheduleNextSpawn();
+	void SpawnNext();
 
-    FTimerHandle SpawnTimerHandle;
-    FTimerHandle InterWaveTimerHandle;
+	float ComputeInterval() const;
+	FTransform BuildSpawnTransform() const;
+	UDA_Ennemy* PickNextEnemyDA();
 
-    // Impl
-    void AdvanceToNextWave();
-    void ScheduleNextSpawn();
-    void SpawnNext();
-    float ComputeInterval() const;
-    FTransform BuildSpawnTransform() const;
-    UDA_Ennemy* PickNextEnemyDA();
+	UFUNCTION()
+	void HandleEnemyDestroyed(AActor* DestroyedActor);
 
-    UFUNCTION()
-    void HandleEnemyDestroyed(AActor* DestroyedActor);
+protected:
+	// Timers
+	FTimerHandle SpawnTimerHandle;
+	FTimerHandle InterWaveTimerHandle;
+
+	// État
+	const FWave* ActiveWave = nullptr;
+	FName ActiveWaveName = NAME_None;
+
+	// file d’attente de spawn pour la vague courante
+	TArray<UDA_Ennemy*> PendingEnemies;
+	int32 PendingIndex = 0;
+
+	// compteurs
+	int32 SpawnedCount = 0;
+	int32 AliveCount = 0;
+
+	// vague courante (index dans WaveRowNames, 0-based ; INDEX_NONE si one-shot StartWaveByName)
+	int32 CurrentWaveIndex = INDEX_NONE;
+
+	// temps du début de vague (pour les courbes)
+	double WaveStartTime = 0.0;
 };

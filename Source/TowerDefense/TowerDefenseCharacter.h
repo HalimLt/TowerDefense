@@ -26,16 +26,18 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category="Enemy|Health")
 	float CurrentHealth = 100.f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Reward")
+	int32 GoldOnDeath = 0;  // rempli depuis le DA
+
 	// 🔔 Delegate broadcasté à chaque changement
 	UPROPERTY(BlueprintAssignable, Category="Health")
 	FOnHealthChanged OnHealthChanged;
 
 	// API santé
-	UFUNCTION(BlueprintCallable, Category="Enemy|Health")
-	void SetHealth(float NewValue);
-
-	UFUNCTION(BlueprintCallable, Category="Enemy|Health")
-	void ApplyDamage(float Amount);
+	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent,
+							 AController* EventInstigator, AActor* DamageCauser) override;
+	UFUNCTION(BlueprintCallable) void SetHealth(float NewValue);
+	UFUNCTION(BlueprintCallable) void ReachGoal(); 
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;

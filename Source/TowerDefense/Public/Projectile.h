@@ -15,17 +15,23 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
+	UFUNCTION()
+	void OnProjectileOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
+							 UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
+							 bool bFromSweep, const FHitResult& SweepResult);
+
 public:
 	virtual void Tick(float DeltaTime) override;
 
 	void InitializeProjectile(float DamageAmount, UStaticMesh* Mesh,  AActor* Target, FVector Direction, float Speed,  bool bUseArc);
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Projectile")
+    	float Damage = 10.f;
 private:
 	UPROPERTY(VisibleAnywhere)
 	UStaticMeshComponent* ProjectileMesh;
 
-	UPROPERTY(EditDefaultsOnly)
-	float Damage;
+	
 
 	FVector MoveDirection;
 	float MoveSpeed;

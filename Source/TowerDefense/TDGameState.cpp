@@ -1,14 +1,10 @@
 #include "TDGameState.h"
-#include "Net/UnrealNetwork.h"   // ⬅️ indispensable pour DOREPLIFETIME
+#include "Net/UnrealNetwork.h"
 
 ATDGameState::ATDGameState()
 {
-	// GameStateBase réplique déjà, mais au cas où :
+	// Activer la réplication du GameState (déjà true en général)
 	bReplicates = true;
-
-	Lives = 10;
-	Resources = 0;
-	CurrentWave = 0;
 }
 
 void ATDGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -16,21 +12,52 @@ void ATDGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(ATDGameState, Lives);
-	DOREPLIFETIME(ATDGameState, Resources);
+	DOREPLIFETIME(ATDGameState, Gold);
 	DOREPLIFETIME(ATDGameState, CurrentWave);
+	DOREPLIFETIME(ATDGameState, TotalWaves);
 }
 
-void ATDGameState::SetLives(int32 V)
-{
-	Lives = FMath::Max(0, V);
-}
 
-void ATDGameState::AddResources(int32 Delta)
+// -------------------- API (à appeler côté serveur) --------------------
+
+
+void ATDGameState::SetTotalWaves(int32 V)
 {
-	Resources += Delta;
+	V = FMath::Max(0, V);
+	if (TotalWaves != V)
+	{
+		TotalWaves = V;
+		OnWaveChanged.Broadcast(CurrentWave, TotalWaves);
+	}
 }
 
 void ATDGameState::SetCurrentWave(int32 V)
 {
-	CurrentWave = FMath::Max(0, V);
+	V = FMath::Clamp(V, 0, TotalWaves);
+	if (CurrentWave != V)
+	{
+		CurrentWave = V;
+		OnWaveChanged.Broadcast(CurrentWave, TotalWaves);
+	}
 }
+
+void ATDGameState::AddGold(int32 Delta)
+{
+	const int32 NewGold = FMath::Max(0, Gold + Delta);
+	if (NewGold != Gold)
+	{
+		Gold = NewGold;
+		OnGoldChanged.Broadcast(Gold);
+	}
+}
+
+void ATDGameState::AddLives(int32 Delta)
+{
+	const int32 NewLives = FMath::Clamp(Lives + Delta, 0, 9999);
+	if (NewLives != Lives)
+	{
+		Lives = NewLives;
+		OnLivesChanged.Broadcast(Lives);
+	}
+}
+
