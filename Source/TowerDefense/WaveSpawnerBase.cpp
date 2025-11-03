@@ -1,4 +1,5 @@
 ﻿// WaveSpawnerBase.cpp
+
 #include "WaveSpawnerBase.h"
 #include "TowerDefenseCharacter.h"
 #include "Engine/DataTable.h"
@@ -6,6 +7,7 @@
 #include "NavigationSystem.h"
 #include "TimerManager.h"
 #include "DA_Ennemy.h"
+#include "TDGameState.h"
 
 AWaveSpawnerBase::AWaveSpawnerBase()
 {
@@ -15,6 +17,7 @@ AWaveSpawnerBase::AWaveSpawnerBase()
 void AWaveSpawnerBase::BeginPlay()
 {
     Super::BeginPlay();
+
     if (bAutoFillRowNames)
     {
         RebuildWaveRowNamesFromTable(true);
@@ -53,10 +56,10 @@ void AWaveSpawnerBase::RebuildWaveRowNamesFromTable(bool bSortByNumericSuffix)
         auto ExtractIndex = [](const FName& N)->int32
         {
             const FString S = N.ToString();
-            int32 i = S.Len()-1;
+            int32 i = S.Len() - 1;
             while (i >= 0 && FChar::IsDigit(S[i])) { --i; }
-            if (i == S.Len()-1) return MAX_int32; // pas de suffixe
-            const FString NumStr = S.Mid(i+1);
+            if (i == S.Len() - 1) return MAX_int32; // pas de suffixe
+            const FString NumStr = S.Mid(i + 1);
             return NumStr.IsEmpty() ? MAX_int32 : FCString::Atoi(*NumStr);
         };
 
@@ -96,7 +99,15 @@ bool AWaveSpawnerBase::StartAllWavesFromIndex(int32 StartIndex)
     GetWorldTimerManager().ClearTimer(SpawnTimerHandle);
     GetWorldTimerManager().ClearTimer(InterWaveTimerHandle);
 
-    CurrentWaveIndex = FMath::Clamp(StartIndex, 0, WaveRowNames.Num()-1);
+    // ➜ HUD: initialiser TotalWaves et remettre CurrentWave/Lives si besoin
+    if (ATDGameState* GS = GetWorld()->GetGameState<ATDGameState>())
+    {
+        GS->SetTotalWaves(WaveRowNames.Num());
+        GS->SetCurrentWave(0);
+        GS->SetLives(3);
+    }
+
+    CurrentWaveIndex = FMath::Clamp(StartIndex, 0, WaveRowNames.Num() - 1);
     AdvanceToNextWave();
     return true;
 }
@@ -116,7 +127,7 @@ bool AWaveSpawnerBase::StartWaveByName(FName RowName)
         return false;
     }
 
-    // Mode one-shot (pas de chaîne de vagues)
+    // Mode one-shot (pas d’enchaînement)
     ActiveWaveName   = RowName;
     CurrentWaveIndex = INDEX_NONE;
 
@@ -129,18 +140,28 @@ bool AWaveSpawnerBase::StartWaveByName(FName RowName)
     {
         if (E.Enemy && E.Count > 0)
         {
-            for (int32 i=0; i<E.Count; ++i)
+            for (int32 i = 0; i < E.Count; ++i)
+            {
                 PendingEnemies.Add(E.Enemy);
+            }
         }
     }
 
     WaveStartTime = UGameplayStatics::GetTimeSeconds(this);
     OnWaveStarted(RowName, CurrentWaveIndex);
 
+    // ➜ HUD: 1 vague
+    if (ATDGameState* GS = GetWorld()->GetGameState<ATDGameState>())
+    {
+        GS->SetTotalWaves(1);
+        GS->SetCurrentWave(1);
+    }
+
     if (PendingEnemies.Num() == 0)
     {
         OnWaveFinished(RowName, CurrentWaveIndex);
-        ActiveWave = nullptr; ActiveWaveName = NAME_None;
+        ActiveWave = nullptr;
+        ActiveWaveName = NAME_None;
         return true;
     }
 
@@ -188,12 +209,21 @@ void AWaveSpawnerBase::AdvanceToNextWave()
     {
         if (E.Enemy && E.Count > 0)
         {
-            for (int32 i=0; i<E.Count; ++i)
+            for (int32 i = 0; i < E.Count; ++i)
+            {
                 PendingEnemies.Add(E.Enemy);
+            }
         }
     }
 
     WaveStartTime = UGameplayStatics::GetTimeSeconds(this);
+
+    // ➜ HUD: vague courante = index + 1
+    if (ATDGameState* GS = GetWorld()->GetGameState<ATDGameState>())
+    {
+        GS->SetCurrentWave(CurrentWaveIndex + 1);
+    }
+
     OnWaveStarted(ActiveWaveName, CurrentWaveIndex);
 
     if (PendingEnemies.Num() == 0)
@@ -222,29 +252,36 @@ float AWaveSpawnerBase::ComputeInterval() const
         const float t = (float)(UGameplayStatics::GetTimeSeconds(this) - WaveStartTime);
         return FMath::Max(ActiveWave->SpawnIntervalCurve->GetFloatValue(t), 0.01f);
     }
+
     return FMath::Max(ActiveWave->DefaultSpawnInterval, 0.1f);
 }
 
 FTransform AWaveSpawnerBase::BuildSpawnTransform() const
 {
-    // 1) Points de spawn prédéfinis
+    // 1) Points prédéfinis
     if (SpawnPoints.Num() > 0)
     {
-        if (AActor* P = SpawnPoints[FMath::RandRange(0, SpawnPoints.Num()-1)])
+        if (AActor* P = SpawnPoints[FMath::RandRange(0, SpawnPoints.Num() - 1)])
+        {
             return P->GetActorTransform();
+        }
     }
 
     // 2) Autour du spawner
     FVector Origin = GetActorLocation();
     if (FallbackSpawnRadius > 0.f)
+    {
         Origin += FMath::VRand() * FallbackSpawnRadius;
+    }
 
-    // 3) Projeter sur le NavMesh si possible
+    // 3) Projeter sur le NavMesh
     if (const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
     {
         FNavLocation Out;
         if (Nav->ProjectPointToNavigation(Origin, Out, FVector(300.f)))
+        {
             return FTransform(GetActorRotation(), Out.Location);
+        }
     }
 
     return FTransform(GetActorRotation(), Origin);
@@ -254,6 +291,7 @@ UDA_Ennemy* AWaveSpawnerBase::PickNextEnemyDA()
 {
     if (PendingIndex >= PendingEnemies.Num())
         return nullptr;
+
     return PendingEnemies[PendingIndex++];
 }
 
@@ -261,12 +299,12 @@ void AWaveSpawnerBase::HandleEnemyDestroyed(AActor* /*DestroyedActor*/)
 {
     AliveCount = FMath::Max(0, AliveCount - 1);
 
-    // La vague est "cleared" quand tout est mort ET que tout a été spawné
+    // Vague "cleared" = plus aucun vivant ET tous les ennemis ont été spawmés
     const bool bWaveCleared = (AliveCount == 0 && SpawnedCount >= PendingEnemies.Num());
     if (!bWaveCleared)
         return;
 
-    // ➜ Cas 1 : on attend la fin (bWaitUntilCleared = true)
+    // ➜ Cas 1 : on attend la fin de vague (bWaitUntilCleared = true)
     if (bWaitUntilCleared)
     {
         OnWaveFinished(ActiveWaveName, CurrentWaveIndex);
@@ -275,11 +313,12 @@ void AWaveSpawnerBase::HandleEnemyDestroyed(AActor* /*DestroyedActor*/)
         {
             ++CurrentWaveIndex;
 
-            // ⏳ Attendre InterWaveDelay APRÈS le clear
+            // ⏳ attendre InterWaveDelay APRÈS le "clear"
             GetWorldTimerManager().SetTimer(
                 InterWaveTimerHandle,
                 [this]() { AdvanceToNextWave(); },
-                InterWaveDelay, false);
+                InterWaveDelay,
+                false);
         }
         else
         {
@@ -287,38 +326,39 @@ void AWaveSpawnerBase::HandleEnemyDestroyed(AActor* /*DestroyedActor*/)
             ActiveWave = nullptr;
             ActiveWaveName = NAME_None;
         }
+
         return;
     }
 
     // ➜ Cas 2 : on n’attend PAS la fin (bWaitUntilCleared = false)
-    // Ne rien faire ici : SpawnNext() a déjà géré OnWaveFinished + timer
+    // Ne rien faire : SpawnNext() gère déjà l’enchaînement via InterWaveDelay
 }
-
-
-
 
 void AWaveSpawnerBase::SpawnNext()
 {
     if (!ActiveWave) return;
 
-
-    // Fin du spawn pour la vague ?
+    // Fini de sortir tous les ennemis de la vague ?
     if (SpawnedCount >= PendingEnemies.Num())
     {
         if (!bWaitUntilCleared)
         {
+            // On enchaîne sans attendre que tous soient morts
             OnWaveFinished(ActiveWaveName, CurrentWaveIndex);
 
-            if (CurrentWaveIndex != INDEX_NONE)
+            if (CurrentWaveIndex != INDEX_NONE) // campagne
             {
                 ++CurrentWaveIndex;
+
                 GetWorldTimerManager().SetTimer(
                     InterWaveTimerHandle,
                     [this]() { AdvanceToNextWave(); },
-                    InterWaveDelay, false);
+                    InterWaveDelay,
+                    false);
             }
             else
             {
+                // one-shot
                 ActiveWave = nullptr;
                 ActiveWaveName = NAME_None;
             }
@@ -343,7 +383,11 @@ void AWaveSpawnerBase::SpawnNext()
     const FTransform TM = BuildSpawnTransform();
 
     ATowerDefenseCharacter* Enemy = GetWorld()->SpawnActorDeferred<ATowerDefenseCharacter>(
-        EnemyClass, TM, this, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+        EnemyClass,
+        TM,
+        this,
+        nullptr,
+        ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
 
     if (Enemy)
     {
@@ -356,5 +400,3 @@ void AWaveSpawnerBase::SpawnNext()
     ++SpawnedCount;
     ScheduleNextSpawn();
 }
-
-

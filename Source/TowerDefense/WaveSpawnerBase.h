@@ -4,7 +4,9 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Wave.h"
+#include "TDGameState.h"
 #include "WaveSpawnerBase.generated.h"
+
 
 class ATowerDefenseCharacter;
 class UDA_Ennemy;

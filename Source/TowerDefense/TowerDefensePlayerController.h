@@ -61,6 +61,8 @@ public:
 	/** Constructor */
 	ATowerDefensePlayerController();
 
+
+
 protected:
 
 	/** Initialize input bindings */
@@ -72,6 +74,17 @@ protected:
 	void OnSetDestinationReleased();
 	void OnTouchTriggered();
 	void OnTouchReleased();
+
+	virtual void BeginPlay() override;
+
+	// === HUD =========================================================
+	/** Classe du widget HUD (WBP_HUD) à instancier */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="HUD", meta=(AllowPrivateAccess="true"))
+	TSubclassOf<UUserWidget> HUDClass;
+
+	/** Instance créée à l’écran */
+	UPROPERTY()
+	UUserWidget* HUDInstance;
 
 };
 

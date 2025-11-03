@@ -12,17 +12,35 @@
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
 #include "TowerDefense.h"
+#include "Blueprint/UserWidget.h"
 
 ATowerDefensePlayerController::ATowerDefensePlayerController()
 {
 	bIsTouch = false;
 	bMoveToMouseCursor = false;
 
-	// configure the controller
 	bShowMouseCursor = true;
 	DefaultMouseCursor = EMouseCursor::Default;
-	CachedDestination = FVector::ZeroVector;
-	FollowTime = 0.f;
+
+	HUDInstance = nullptr;
+}
+
+void ATowerDefensePlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+
+	// Crée le HUD côté client local
+	if (IsLocalController() && HUDClass)
+	{
+		HUDInstance = CreateWidget<UUserWidget>(this, HUDClass);
+		if (HUDInstance)
+		{
+			HUDInstance->AddToViewport();
+			// Optionnel : mode d’input combiné
+			// FInputModeGameAndUI Mode; Mode.SetHideCursorDuringCapture(false);
+			// SetInputMode(Mode);
+		}
+	}
 }
 
 void ATowerDefensePlayerController::SetupInputComponent()
