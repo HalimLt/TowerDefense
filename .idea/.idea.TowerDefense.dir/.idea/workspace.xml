@@ -7,81 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEditor.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEditor.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEditorPerProjectUserSettings.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEditorPerProjectUserSettings.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultGame.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultGame.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultInput.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultInput.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/BP_IA.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/BP_IA.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/bossEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/bossEnnemy.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/mediumEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/mediumEnnemy.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/simpleEnnemy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/simpleEnnemy.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense.Target.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense.Target.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/DA_Ennemy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/DA_Ennemy.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/DA_Ennemy.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/DA_Ennemy.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/DA_Tourelle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/DA_Tourelle.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/Projectile.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/Projectile.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TDGameState.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TDGameState.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TDGameState.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TDGameState.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.Build.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.Build.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefense.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseCharacter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseCharacter.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseCharacter.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseCharacter.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseGameMode.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseGameMode.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseGameMode.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefenseGameMode.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefensePlayerController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefensePlayerController.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/TowerDefensePlayerController.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/TowerDefensePlayerController.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyGameMode.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyGameMode.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyGameMode.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyGameMode.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPawn.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPlayerController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPlayerController.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPlayerController.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyPlayerController.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyUnit.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyUnit.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyUnit.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/StrategyUnit.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyHUD.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyHUD.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyHUD.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyHUD.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyUI.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyUI.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyUI.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_Strategy/UI/StrategyUI.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickAIController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickAIController.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickAIController.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickAIController.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPC.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPC.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPC.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPC.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPCDestruction.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPCDestruction.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPCDestruction.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickNPCDestruction.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickSpawner.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickSpawner.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickSpawner.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickSpawner.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickStateTreeUtility.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickStateTreeUtility.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickStateTreeUtility.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/AI/TwinStickStateTreeUtility.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickAoEAttack.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickAoEAttack.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickAoEAttack.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickAoEAttack.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickPickup.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickPickup.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickPickup.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickPickup.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickProjectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickProjectile.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickProjectile.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/Gameplay/TwinStickProjectile.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickCharacter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickCharacter.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickCharacter.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickCharacter.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickGameMode.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickGameMode.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickGameMode.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickGameMode.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickPlayerController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickPlayerController.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickPlayerController.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/TwinStickPlayerController.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/UI/TwinStickUI.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/UI/TwinStickUI.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/UI/TwinStickUI.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Variant_TwinStick/UI/TwinStickUI.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Wave.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Wave.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Wave.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Wave.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefenseEditor.Target.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefenseEditor.Target.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TowerDefense.uproject" beforeDir="false" afterPath="$PROJECT_DIR$/TowerDefense.uproject" afterDir="false" />
-    </list>
+    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -120,24 +46,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Uproject.TowerDefense.executor": "Debug",
-    "git-widget-placeholder": "halimBranchFusion",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Uproject.TowerDefense.executor&quot;: &quot;Debug&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;halimBranchFusion&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="TowerDefense" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">
