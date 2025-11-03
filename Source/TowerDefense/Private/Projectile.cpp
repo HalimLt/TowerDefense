@@ -1,4 +1,5 @@
 #include "Projectile.h"
+#include "TowerDefenseCharacter.cpp"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
