@@ -35,7 +35,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="cidr-memory-view://1" root0="FORCE_HIGHLIGHTING" />
+    <setting file="cidr-memory-view://0" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/DA_Tourelle.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/TowerDefense/Private/Projectile.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -55,7 +55,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "Uproject.TowerDefense.executor": "Run",
+    "Uproject.TowerDefense.executor": "Debug",
     "git-widget-placeholder": "halimBranchFusion",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
@@ -165,6 +165,7 @@
       <workItem from="1761950777751" duration="9716000" />
       <workItem from="1762101450204" duration="9060000" />
       <workItem from="1762142814295" duration="1211000" />
+      <workItem from="1762150813643" duration="874000" />
     </task>
     <servers />
   </component>
