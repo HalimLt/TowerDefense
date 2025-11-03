@@ -261,32 +261,39 @@ void AWaveSpawnerBase::HandleEnemyDestroyed(AActor* /*DestroyedActor*/)
 {
     AliveCount = FMath::Max(0, AliveCount - 1);
 
-    if (AliveCount == 0 && SpawnedCount >= PendingEnemies.Num())
+    // La vague est "cleared" quand tout est mort ET que tout a été spawné
+    const bool bWaveCleared = (AliveCount == 0 && SpawnedCount >= PendingEnemies.Num());
+    if (!bWaveCleared)
+        return;
+
+    // ➜ Cas 1 : on attend la fin (bWaitUntilCleared = true)
+    if (bWaitUntilCleared)
     {
         OnWaveFinished(ActiveWaveName, CurrentWaveIndex);
 
-        if (CurrentWaveIndex != INDEX_NONE)
+        if (CurrentWaveIndex != INDEX_NONE) // mode campagne
         {
             ++CurrentWaveIndex;
-            if (bWaitUntilCleared)
-            {
-                AdvanceToNextWave();
-            }
-            else
-            {
-                GetWorldTimerManager().SetTimer(
-                    InterWaveTimerHandle,
-                    [this]() { AdvanceToNextWave(); },
-                    InterWaveDelay, false);
-            }
+
+            // ⏳ Attendre InterWaveDelay APRÈS le clear
+            GetWorldTimerManager().SetTimer(
+                InterWaveTimerHandle,
+                [this]() { AdvanceToNextWave(); },
+                InterWaveDelay, false);
         }
         else
         {
+            // one-shot
             ActiveWave = nullptr;
             ActiveWaveName = NAME_None;
         }
+        return;
     }
+
+    // ➜ Cas 2 : on n’attend PAS la fin (bWaitUntilCleared = false)
+    // Ne rien faire ici : SpawnNext() a déjà géré OnWaveFinished + timer
 }
+
 
 
 
