@@ -7,23 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/DA_CanonLow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_CanonLow.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/DA_CanonMedium.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/DA_MitrailletteLow.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Data/DA_MitrailletteMedium.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Level_1/Blueprints/BP_Tourelle.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Blueprints/BP_Tourelle.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Canon.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Textures/Armes/Canon.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Catapulte.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Textures/Armes/Catapulte.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Textures/Armes/Mitraillette.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/TopDown/Blueprints/BP_TopDownCharacter.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/TopDown/Blueprints/BP_TopDownCharacter.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" afterDir="false" />
-    </list>
+    <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -176,7 +160,7 @@
       <workItem from="1761606915023" duration="6725000" />
       <workItem from="1761813822866" duration="15282000" />
       <workItem from="1761950777751" duration="9716000" />
-      <workItem from="1762101450204" duration="8688000" />
+      <workItem from="1762101450204" duration="9060000" />
     </task>
     <servers />
   </component>
