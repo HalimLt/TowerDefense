@@ -54,7 +54,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Uproject.TowerDefense.executor&quot;: &quot;Run&quot;,
+    &quot;Uproject.TowerDefense.executor&quot;: &quot;Debug&quot;,
     &quot;git-widget-placeholder&quot;: &quot;halimBranch&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -164,6 +164,9 @@
       <workItem from="1761950777751" duration="9716000" />
       <workItem from="1762101450204" duration="9060000" />
       <workItem from="1762142814295" duration="1211000" />
+      <workItem from="1762144139833" duration="91000" />
+      <workItem from="1762144318828" duration="484000" />
+      <workItem from="1762144853185" duration="212000" />
     </task>
     <servers />
   </component>
