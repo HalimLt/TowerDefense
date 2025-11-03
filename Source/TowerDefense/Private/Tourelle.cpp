@@ -1,12 +1,14 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Tourelle.h"
-
 #include "Kismet/GameplayStatics.h"
 #include "Components/SphereComponent.h"
+#include "Components/WidgetComponent.h"
 #include "Projectile.h"
 #include "Engine/World.h"
+#include "Blueprint/UserWidget.h"
+#include "Components/TextBlock.h"
+
 // Sets default values
 ATourelle::ATourelle()
 {
@@ -24,12 +26,19 @@ ATourelle::ATourelle()
     StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>("StaticMesh");
     StaticMesh->SetupAttachment(RootComponent);
     
+    // 4. WidgetComponent pour afficher le niveau (reste face à la caméra)
+    LevelWidgetComponent = CreateDefaultSubobject<UWidgetComponent>("LevelWidgetComponent");
+    LevelWidgetComponent->SetupAttachment(RootComponent);
+    LevelWidgetComponent->SetRelativeLocation(FVector(0, 0, 120)); // Position au-dessus de la tourelle
+    LevelWidgetComponent->SetDrawSize(FVector2D(100, 50));
+    LevelWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen); // Important : reste face à l'écran
+    LevelWidgetComponent->SetPivot(FVector2D(0.5f, 0.5f)); // Centrer le widget
+    
     // Configuration collision
     DetectionSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
     DetectionSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
     DetectionSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
     DetectionSphere->SetGenerateOverlapEvents(true);
-
 }
 
 // Called when the game starts or when spawned
@@ -68,8 +77,8 @@ void ATourelle::Tick(float DeltaTime)
 		RotateToTarget(DeltaTime);
 		TryFire();
 	}
-
 }
+
 void ATourelle::Initialize(UDA_Tourelle* InDataAsset)
 {
 	if (!InDataAsset) {UE_LOG(LogTemp, Error, TEXT("ATourelle: InDataAsset is null")); return;}
@@ -83,6 +92,54 @@ void ATourelle::Initialize(UDA_Tourelle* InDataAsset)
 	if (InDataAsset->Range)
 	{
 		DetectionSphere->SetSphereRadius(InDataAsset->Range);
+	}
+	if (InDataAsset->NextTourelleDataAsset)
+	{
+		NextTourelleDataAsset = InDataAsset->NextTourelleDataAsset;
+	}
+	
+	// Mettre à jour le texte du niveau
+	UpdateLevelText();
+}
+
+void ATourelle::UpdateLevelText()
+{
+	if (LevelWidgetComponent && CurrentDataAsset)
+	{
+		// Créer un widget basique si pas déjà fait
+		if (!LevelWidgetComponent->GetWidget())
+		{
+			// Charger le widget blueprint
+			static TSubclassOf<UUserWidget> TextWidgetClass = LoadClass<UUserWidget>(nullptr, TEXT("/Game/LevelTextWidget.LevelTextWidget_C"));
+			if (TextWidgetClass)
+			{
+				LevelWidgetComponent->SetWidgetClass(TextWidgetClass);
+			}
+			else
+			{
+				UE_LOG(LogTemp, Error, TEXT("Failed to load LevelTextWidget class!"));
+				// Créer un widget par défaut en cas d'échec
+				LevelWidgetComponent->SetWidgetClass(UUserWidget::StaticClass());
+			}
+		}
+
+		// Attendre que le widget soit créé
+		if (LevelWidgetComponent->GetWidget())
+		{
+			FString LevelText = FString::Printf(TEXT("Niveau %.0f"), CurrentDataAsset->Lvl);
+            
+			// Trouver le TextBlock dans le widget
+			UTextBlock* TextBlock = Cast<UTextBlock>(LevelWidgetComponent->GetWidget()->GetWidgetFromName(TEXT("LevelText")));
+			if (TextBlock)
+			{
+				TextBlock->SetText(FText::FromString(LevelText));
+				UE_LOG(LogTemp, Warning, TEXT("Level text updated to: %s"), *LevelText);
+			}
+			else
+			{
+				UE_LOG(LogTemp, Error, TEXT("LevelText not found in widget!"));
+			}
+		}
 	}
 }
 
@@ -192,7 +249,7 @@ void ATourelle::Fire()
 		{
 			Projectile->InitializeProjectile(CurrentDataAsset->Damage, CurrentDataAsset->BulletStaticMesh, CurrentTarget, Direction, 400.f, false);
 		}
-		}
+	}
 	
 	/*if (CurrentDataAsset->Name == "TourelleDouble")
 	{
@@ -222,5 +279,3 @@ void ATourelle::RotateToTarget(float DeltaTime)
 	FRotator NewRot = FMath::RInterpTo(CurrentRot, TargetRot, DeltaTime, 5.0f);
 	SetActorRotation(NewRot);
 }
-
-

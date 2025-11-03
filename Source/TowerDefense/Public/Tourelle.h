@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "DA_Tourelle.h"
+#include "Components/WidgetComponent.h"
 #include "Tourelle.generated.h"
 
 UCLASS()
@@ -19,10 +20,10 @@ public:
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* StaticMesh;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite )
 	UDA_Tourelle* CurrentDataAsset;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UDA_Tourelle* NextTourelleDataAsset;
 
 	UPROPERTY()
@@ -33,7 +34,12 @@ public:
 	
 	UPROPERTY(VisibleAnywhere)
 	class USphereComponent* DetectionSphere;
-	
+
+	// WidgetComponent pour afficher le niveau (reste face à la caméra)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	UWidgetComponent* LevelWidgetComponent;
+
+	UFUNCTION(BlueprintCallable)
 	void Initialize(UDA_Tourelle* InDataAsset);
 
 	UFUNCTION()
@@ -58,6 +64,10 @@ public:
 	void Fire();
 	void RotateToTarget(float DeltaTime);
 	void TryFire();
+
+	// Fonction pour mettre à jour le texte du niveau
+	UFUNCTION()
+	void UpdateLevelText();
 	
 	
 protected:

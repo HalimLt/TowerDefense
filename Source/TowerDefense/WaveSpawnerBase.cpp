@@ -9,6 +9,7 @@
 #include "NavigationSystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
+#include "Blueprint/UserWidget.h"
 
 AWaveSpawnerBase::AWaveSpawnerBase()
 {
@@ -301,11 +302,28 @@ void AWaveSpawnerBase::HandleEnemyDestroyed(AActor* /*DestroyedActor*/)
 		if (CurrentWaveIndex != INDEX_NONE) // campagne
 		{
 			++CurrentWaveIndex;
-
+			if (NextWaveWidgetClass && !NextWaveWidgetInstance)
+			{
+				NextWaveWidgetInstance = CreateWidget<UUserWidget>(GetWorld(), NextWaveWidgetClass);
+				if (NextWaveWidgetInstance)
+				{
+					NextWaveWidgetInstance->AddToViewport();
+				}
+			}
 			// Attendre InterWaveDelay APRÈS le clear
 			GetWorldTimerManager().SetTimer(
 				InterWaveTimerHandle,
-				[this]() { AdvanceToNextWave(); },
+				[this]() 
+				{ 
+					// On supprime le widget avant de lancer la prochaine vague
+					if (NextWaveWidgetInstance)
+					{
+						NextWaveWidgetInstance->RemoveFromParent();
+						NextWaveWidgetInstance = nullptr;
+					}
+
+					AdvanceToNextWave();
+				},
 				InterWaveDelay, false);
 		}
 		else

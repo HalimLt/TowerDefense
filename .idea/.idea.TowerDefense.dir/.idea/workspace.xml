@@ -9,7 +9,21 @@
   <component name="ChangeListManager">
     <list default="true" id="6c20e410-becd-4f55-a24d-f40fa492474a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TowerDefense.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Arbalete_High.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Arbalete_High.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Arbalete_Low.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Arbalete_Low.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Arbalete_Medium.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Arbalete_Medium.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Canon_High.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Canon_High.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Canon_Low.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Canon_Low.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Canon_Medium.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Canon_Medium.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Catapulte_High.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Catapulte_High.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Catapulte_Low.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Catapulte_Low.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Data/DA_Catapulte_Medium.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Data/DA_Catapulte_Medium.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level_1/Level_1.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Private/Tourelle.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/DA_Tourelle.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/Public/Tourelle.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/TowerDefense/WaveSpawnerBase.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,24 +63,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Uproject.TowerDefense.executor": "Debug",
-    "git-widget-placeholder": "halimBranchFusion",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Uproject.TowerDefense.executor&quot;: &quot;Debug&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;halimBranchFusion&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="TowerDefense" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">
@@ -74,7 +88,7 @@
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2\TowerDefense\TowerDefense.uproject&quot;" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2 propre\TowerDefense\TowerDefense.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
         <option name="WORKING_DIRECTORY" value="C:\Program Files\Epic Games\UE_5.6" />
         <option name="PASS_PARENT_ENVS" value="1" />
@@ -100,7 +114,7 @@
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../../../Program Files/Epic Games/UE_5.6/Engine/Binaries/Win64/UnrealEditor.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2\TowerDefense\TowerDefense.uproject&quot;" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\0Shep\Documents\Cours\UQAC\PROG\TP2 propre\TowerDefense\TowerDefense.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
         <option name="WORKING_DIRECTORY" value="C:\Program Files\Epic Games\UE_5.6" />
         <option name="PASS_PARENT_ENVS" value="1" />
@@ -166,6 +180,8 @@
       <workItem from="1762101450204" duration="9060000" />
       <workItem from="1762142814295" duration="1211000" />
       <workItem from="1762150813643" duration="874000" />
+      <workItem from="1762194880712" duration="1147000" />
+      <workItem from="1762196071221" duration="5141000" />
     </task>
     <servers />
   </component>

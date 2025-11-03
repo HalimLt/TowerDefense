@@ -70,6 +70,12 @@ public:
 	UFUNCTION(CallInEditor, Category="Waves")
 	void RebuildWaveRowNamesFromTable(bool bSortByNumericSuffix);
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="UI")
+	TSubclassOf<UUserWidget> NextWaveWidgetClass;
+
+	UUserWidget* NextWaveWidgetInstance;
+
+
 protected:
 	virtual void BeginPlay() override;
 
